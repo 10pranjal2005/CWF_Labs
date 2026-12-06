@@ -1,42 +1,478 @@
 <!DOCTYPE html>
-<html>
-  <head>
+<html lang="en">
+<head>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-42WZDPVYFS"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-42WZDPVYFS');
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-42WZDPVYFS');
     </script>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Page Not Found</title>
 
-    <style media="screen">
-      body { background: #ECEFF1; color: rgba(0,0,0,0.87); font-family: Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; }
-      #message { background: white; max-width: 360px; margin: 100px auto 16px; padding: 32px 24px 16px; border-radius: 3px; }
-      #message h3 { color: #888; font-weight: normal; font-size: 16px; margin: 16px 0 12px; }
-      #message h2 { color: #ffa100; font-weight: bold; font-size: 16px; margin: 0 0 8px; }
-      #message h1 { font-size: 22px; font-weight: 300; color: rgba(0,0,0,0.6); margin: 0 0 16px;}
-      #message p { line-height: 140%; margin: 16px 0 24px; font-size: 14px; }
-      #message a { display: block; text-align: center; background: #039be5; text-transform: uppercase; text-decoration: none; color: white; padding: 16px; border-radius: 4px; }
-      #message, #message a { box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); }
-      #load { color: rgba(0,0,0,0.4); text-align: center; font-size: 13px; }
-      @media (max-width: 600px) {
-        body, #message { margin-top: 0; background: white; box-shadow: none; }
-        body { border-top: 16px solid #ffa100; }
-      }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#173f35">
+    <meta name="description" content="The page you're looking for could not be found. Visit CWF Labs for accessible healthcare, diagnostic tests, health packages and consultations in Bolpur.">
+
+    <title>404 - Page Not Found | CWF Labs</title>
+
+    <link rel="icon" href="assets/logos/CWF_Labs.png">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --primary: #173f35;
+            --primary-dark: #102f28;
+            --secondary: #d8a84e;
+            --background: #f5f8f6;
+            --white: #ffffff;
+            --text: #25332e;
+            --muted: #718079;
+            --border: #e5ebe7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+
+        .error-header {
+            width: 100%;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 6%;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 155px;
+            max-height: 65px;
+            object-fit: contain;
+        }
+
+        .header-contact {
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .header-contact i {
+            color: #25a55b;
+            margin-right: 6px;
+        }
+
+        /* MAIN */
+
+        .error-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 65px 20px;
+        }
+
+        .error-card {
+            background: var(--white);
+            width: 100%;
+            max-width: 760px;
+            padding: 55px 45px;
+            border-radius: 18px;
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: 0 12px 40px rgba(23, 63, 53, 0.07);
+        }
+
+        .error-icon {
+            width: 105px;
+            height: 105px;
+            background: #edf5f0;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .error-icon i {
+            font-size: 48px;
+            color: var(--primary);
+        }
+
+        .error-code {
+            color: var(--secondary);
+            font-size: 76px;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+        }
+
+        .error-card h1 {
+            font-size: 30px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .error-description {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 540px;
+            margin: 0 auto 30px;
+        }
+
+        /* BUTTONS */
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 13px 21px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: var(--white);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background: #25a55b;
+            color: var(--white);
+            border: 1px solid #25a55b;
+        }
+
+        .btn-whatsapp:hover {
+            background: #168545;
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* SUPPORT */
+
+        .support-box {
+            border-top: 1px solid var(--border);
+            padding-top: 25px;
+        }
+
+        .support-box h3 {
+            color: var(--primary);
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .support-box p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .support-contact {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .support-contact a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .support-contact a:hover {
+            color: var(--secondary);
+        }
+
+        /* FOOTER */
+
+        .error-footer {
+            background: var(--primary);
+            color: rgba(255, 255, 255, 0.85);
+            padding: 22px 6%;
+            text-align: center;
+        }
+
+        .error-footer p {
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .error-footer a {
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .error-footer a:hover {
+            color: var(--secondary);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 600px) {
+
+            .error-header {
+                padding: 13px 5%;
+            }
+
+            .brand img {
+                width: 125px;
+            }
+
+            .header-contact {
+                font-size: 12px;
+            }
+
+            .error-main {
+                padding: 35px 15px;
+            }
+
+            .error-card {
+                padding: 40px 20px;
+                border-radius: 12px;
+            }
+
+            .error-icon {
+                width: 85px;
+                height: 85px;
+            }
+
+            .error-icon i {
+                font-size: 38px;
+            }
+
+            .error-code {
+                font-size: 62px;
+            }
+
+            .error-card h1 {
+                font-size: 23px;
+            }
+
+            .error-description {
+                font-size: 14px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .action-btn {
+                width: 100%;
+            }
+
+            .support-contact {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
     </style>
-  </head>
-  <body>
-    <div id="message">
-      <h2>404</h2>
-      <h1>Page Not Found</h1>
-      <p>The specified file was not found on this website. Please check the URL for mistakes and try again.</p>
-      <h3>Why am I seeing this?</h3>
-      <p>This page was generated by the Firebase Command-Line Interface. To modify it, edit the <code>404.html</code> file in your project's configured <code>public</code> directory.</p>
-    </div>
-  </body>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="error-header">
+        <div class="header-container">
+
+            <a href="/" class="brand">
+                <img src="assets/logos/CWF_Labs.png"
+                     alt="CWF Labs Logo">
+            </a>
+
+            <a href="https://wa.me/917449447770"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="header-contact">
+                <i class="bi bi-whatsapp"></i>
+                Need Help?
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN ERROR SECTION -->
+
+    <main class="error-main">
+
+        <section class="error-card">
+
+            <div class="error-icon">
+                <i class="bi bi-heart-pulse"></i>
+            </div>
+
+            <div class="error-code">404</div>
+
+            <h1>Oops! Page Not Found</h1>
+
+            <p class="error-description">
+                The page you are looking for may have been moved,
+                removed, or the URL might be incorrect.
+
+                Don't worry! You can continue exploring CWF Labs
+                and access our healthcare services from the links below.
+            </p>
+
+
+            <!-- NAVIGATION BUTTONS -->
+
+            <div class="action-buttons">
+
+                <a href="/"
+                   class="action-btn btn-primary">
+                    <i class="bi bi-house-door"></i>
+                    Back to Home
+                </a>
+
+                <a href="/tests.html"
+                   class="action-btn btn-outline">
+                    <i class="bi bi-clipboard2-pulse"></i>
+                    Browse Tests
+                </a>
+
+                <a href="/packages.html"
+                   class="action-btn btn-outline">
+                    <i class="bi bi-box-seam"></i>
+                    Health Packages
+                </a>
+
+                <a href="https://wa.me/917449447770"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="action-btn btn-whatsapp">
+                    <i class="bi bi-whatsapp"></i>
+                    WhatsApp Us
+                </a>
+
+            </div>
+
+
+            <!-- SUPPORT INFORMATION -->
+
+            <div class="support-box">
+
+                <h3>Need Assistance?</h3>
+
+                <p>
+                    Our team is here to help you with healthcare
+                    tests, consultations and other services.
+                    Feel free to contact us.
+                </p>
+
+                <div class="support-contact">
+
+                    <a href="tel:+917449447770">
+                        <i class="bi bi-telephone"></i>
+                        +91 74494 47770
+                    </a>
+
+                    <a href="mailto:ruralhealthcare@cwflabs.com">
+                        <i class="bi bi-envelope"></i>
+                        ruralhealthcare@cwflabs.com
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="error-footer">
+
+        <p>
+            © <span id="footerYear"></span> CWF Labs.
+            All rights reserved.
+        </p>
+
+        <p>
+            Building accessible healthcare for rural communities.
+        </p>
+
+    </footer>
+
+
+    <!-- YEAR -->
+
+    <script>
+        document.getElementById("footerYear").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
 </html>

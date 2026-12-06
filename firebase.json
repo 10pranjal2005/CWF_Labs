@@ -1,6 +1,18 @@
 {
   "hosting": {
     "public": ".",
+    "redirects": [
+      {
+        "source": "/tests.htm",
+        "destination": "/tests.html",
+        "type": 301
+      },
+      {
+        "source": "/blogs.html",
+        "destination": "/blog.html",
+        "type": 301
+      }
+    ],
     "ignore": [
       "firebase.json",
       "**/.*",
