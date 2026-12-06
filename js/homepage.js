@@ -193,6 +193,26 @@ document.addEventListener("DOMContentLoaded", () => {
   const whyChooseGrid =
 document.getElementById("homepageWhyChooseGrid");
   const newsGrid = document.getElementById("homepageNewsGrid");
+  const newsPrev = document.getElementById("newsPrev");
+  const newsNext = document.getElementById("newsNext");
+
+  if (newsPrev && newsGrid) {
+    newsPrev.addEventListener("click", () => {
+      newsGrid.scrollBy({
+        left: -newsGrid.clientWidth * 0.8,
+        behavior: "smooth"
+      });
+    });
+  }
+
+  if (newsNext && newsGrid) {
+    newsNext.addEventListener("click", () => {
+      newsGrid.scrollBy({
+        left: newsGrid.clientWidth * 0.8,
+        behavior: "smooth"
+      });
+    });
+  }
   const contactCardTitle = document.getElementById("homeContactCardTitle");
   const contactCardDescription = document.getElementById("homeContactCardDescription");
   const contactAddress = document.getElementById("homeContactAddress");
@@ -400,7 +420,7 @@ document.getElementById("homepageWhyChooseGrid");
     newsGrid.innerHTML = selectedItems
       .filter(Boolean)
       .map((item) => `
-        <div class="col-12 col-md-6 col-xl-3">
+        <div class="news-slide">
           <div class="card news-card border-0 shadow-sm h-100">
             <div class="card-body">
               <span class="badge ${item.badgeClass || badgeClassForCategory(item.category)} mb-3">
