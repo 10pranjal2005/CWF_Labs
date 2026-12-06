@@ -13,8 +13,8 @@ import {
 document.addEventListener("DOMContentLoaded", () => {
   const doctorsGrid = document.getElementById("doctorsGrid");
 
-  const whatsappNumber = "918961772773";
-  const phoneNumber = "+918961772773";
+  const whatsappNumber = "917449447770";
+  const phoneNumber = "+917449447770";
 
   function trackAnalyticsEvent(eventName, parameters = {}) {
     try {

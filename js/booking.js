@@ -11,8 +11,8 @@ import {
 document.addEventListener("DOMContentLoaded", () => {
   const testsGrid = document.getElementById("testsGrid");
 
-  const whatsappNumber = "918961772773";
-  const phoneNumber = "+918961772773";
+  const whatsappNumber = "917449447770";
+  const phoneNumber = "+917449447770";
 
   // GA4 event helper
   function trackAnalyticsEvent(eventName, parameters = {}) {

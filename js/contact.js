@@ -16,8 +16,8 @@ const DEFAULT_CONTACT_CARDS = [
     title: "Customer Support",
     icon: "bi-headset",
     description: "For booking help, general information, and any support related to CWF Labs services.",
-    whatsapp: "918961772773",
-    phone: "+918961772773",
+    whatsapp: "917449447770",
+    phone: "+917449447770",
     active: true,
     displayOrder: 1
   },
@@ -26,8 +26,8 @@ const DEFAULT_CONTACT_CARDS = [
     title: "Request a Consultation",
     icon: "bi-calendar-check",
     description: "Contact us to request doctor consultation, appointment support, or guidance for the right service.",
-    whatsapp: "918961772773",
-    phone: "+918961772773",
+    whatsapp: "917449447770",
+    phone: "+917449447770",
     active: true,
     displayOrder: 2
   },
@@ -69,7 +69,7 @@ const DEFAULT_CONTACT_CARDS = [
     icon: "bi-envelope",
     description: "Use the email and phone details below to connect with CWF Labs directly.",
     email: "email@cwflabs.org",
-    phone: "+918961772773",
+    phone: "+917449447770",
     active: true,
     displayOrder: 6
   }
@@ -222,8 +222,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // ==========================================
 
   function renderSupportButtons(card) {
-    const whatsapp = card.whatsapp || "918961772773";
-    const phone = card.phone || "+918961772773";
+    const whatsapp = card.whatsapp || "917449447770";
+    const phone = card.phone || "+917449447770";
 
     const buttons = [];
 
@@ -511,8 +511,8 @@ document.addEventListener("DOMContentLoaded", () => {
         (card) => normalize(card.slot) === "email_phone"
       );
 
-    const whatsapp = supportCard?.whatsapp || "918961772773";
-    const phone = supportCard?.phone || "+918961772773";
+    const whatsapp = supportCard?.whatsapp || "917449447770";
+    const phone = supportCard?.phone || "+917449447770";
 
     if (quickWhatsappBtn) {
       quickWhatsappBtn.href =

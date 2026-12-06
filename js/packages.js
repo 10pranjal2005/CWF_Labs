@@ -15,8 +15,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const mostBoughtGrid = document.getElementById("mostBoughtPackagesGrid");
   const onSaleGrid = document.getElementById("onSalePackagesGrid");
 
-  const whatsappNumber = "918961772773";
-  const phoneNumber = "+918961772773";
+  const whatsappNumber = "917449447770";
+  const phoneNumber = "+917449447770";
 
   const viewedPackages = new Set();
 

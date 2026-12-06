@@ -32,7 +32,7 @@ const DEFAULT_CONTACT = {
   address: "Address goes here",
   phone: "Phone number goes here",
   email: "Email address goes here",
-  whatsapp: "918961772773",
+  whatsapp: "917449447770",
   active: true
 };
 
