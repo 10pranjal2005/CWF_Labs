@@ -1,5 +1,7 @@
 
-import { db } from "./firebase-config.js";
+import { db, analytics } from "./firebase-config.js";
+
+import { logEvent } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-analytics.js";
 
 import {
   collection,
@@ -17,6 +19,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let rating = 0;
   let isSubmitting = false;
+
+  // GA4 event helper
+  function trackAnalyticsEvent(eventName, parameters = {}) {
+    try {
+      if (analytics) {
+        logEvent(analytics, eventName, parameters);
+      }
+    } catch (error) {
+      console.warn(`GA4 event "${eventName}" failed:`, error);
+    }
+  }
 
   function showMessage(type, text) {
     message.replaceChildren();
@@ -91,6 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const submitButton = form.querySelector('button[type="submit"]');
+
     const originalButtonText = submitButton
       ? submitButton.textContent
       : "";
@@ -128,6 +142,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       await batch.commit();
 
+      // Record GA4 event only after successful Firestore submission.
+      trackAnalyticsEvent("feedback_submit", {
+        service_type: serviceType,
+        rating: rating
+      });
+
       form.reset();
       rating = 0;
       updateStars();
@@ -136,6 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "success",
         "Thank you for your feedback! Your submission has been received and will be reviewed by our team before appearing on the website."
       );
+
     } catch (error) {
       console.error("Feedback submission failed:", error);
 
@@ -143,12 +164,14 @@ document.addEventListener("DOMContentLoaded", () => {
         "danger",
         "We could not submit your feedback right now. Please try again."
       );
+
     } finally {
       isSubmitting = false;
 
       if (submitButton) {
         submitButton.disabled = false;
-        submitButton.textContent = originalButtonText || "Submit Feedback";
+        submitButton.textContent =
+          originalButtonText || "Submit Feedback";
       }
     }
   });

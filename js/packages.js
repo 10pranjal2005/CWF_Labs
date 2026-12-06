@@ -1,5 +1,7 @@
 
-import { db } from "./firebase-config.js";
+import { db, analytics } from "./firebase-config.js";
+
+import { logEvent } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-analytics.js";
 
 import {
   collection,
@@ -9,13 +11,24 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 
 document.addEventListener("DOMContentLoaded", () => {
-
   const popularGrid = document.getElementById("popularPackagesGrid");
   const mostBoughtGrid = document.getElementById("mostBoughtPackagesGrid");
   const onSaleGrid = document.getElementById("onSalePackagesGrid");
 
   const whatsappNumber = "918961772773";
   const phoneNumber = "+918961772773";
+
+  const viewedPackages = new Set();
+
+  function trackAnalyticsEvent(eventName, parameters = {}) {
+    try {
+      if (analytics) {
+        logEvent(analytics, eventName, parameters);
+      }
+    } catch (error) {
+      console.warn(`GA4 event "${eventName}" failed:`, error);
+    }
+  }
 
   function normalizeType(value = "") {
     return value.toLowerCase().trim();
@@ -33,7 +46,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Generate WhatsApp link with package-specific prefilled message
   function getWhatsAppLink(packageName) {
-
     const message = `I want to book ${packageName}`;
 
     const params = new URLSearchParams({
@@ -44,43 +56,120 @@ document.addEventListener("DOMContentLoaded", () => {
     return `https://api.whatsapp.com/send?${params.toString()}`;
   }
 
-  function cardMarkup(item) {
+  // Track package views when cards become visible
+  function observePackageCards() {
+    const cards = document.querySelectorAll(
+      ".package-analytics-card"
+    );
 
+    if (!("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        const card = entry.target;
+        const packageKey = card.dataset.packageKey;
+
+        if (!packageKey || viewedPackages.has(packageKey)) {
+          observer.unobserve(card);
+          return;
+        }
+
+        viewedPackages.add(packageKey);
+
+        trackAnalyticsEvent("package_view", {
+          package_type: card.dataset.packageType || "package"
+        });
+
+        observer.unobserve(card);
+      });
+    }, {
+      threshold: 0.5
+    });
+
+    cards.forEach(card => {
+      const packageKey = card.dataset.packageKey;
+
+      if (packageKey && !viewedPackages.has(packageKey)) {
+        observer.observe(card);
+      }
+    });
+  }
+
+  // Track WhatsApp and phone clicks in all package sections
+  [popularGrid, mostBoughtGrid, onSaleGrid].forEach((grid) => {
+    if (!grid) return;
+
+    grid.addEventListener("click", (event) => {
+      const target = event.target;
+
+      if (!(target instanceof Element)) return;
+
+      const whatsappLink = target.closest(
+        'a[href*="api.whatsapp.com/send"]'
+      );
+
+      const phoneButton = target.closest(
+        'button[onclick*="tel:"]'
+      );
+
+      if (whatsappLink && grid.contains(whatsappLink)) {
+        trackAnalyticsEvent("whatsapp_click", {
+          link_location: "package_card"
+        });
+      }
+
+      if (phoneButton && grid.contains(phoneButton)) {
+        trackAnalyticsEvent("phone_click", {
+          link_location: "package_card"
+        });
+      }
+    });
+  });
+
+  function cardMarkup(item) {
     const type = item.packageType || "Package";
     const packageName = item.packageName || "Untitled Package";
 
     const whatsappLink = getWhatsAppLink(packageName);
+    const packageKey = item.id || `${packageName}-${type}`;
 
     return `
-      <div class="col-12 col-md-6 col-xl-4">
+      <div class="col-12 col-md-6 col-xl-4 package-analytics-card"
+        data-package-key="${packageKey}"
+        data-package-type="${type}">
+
         <div class="card border-0 shadow-sm h-100">
 
-        ${
-          item.imageUrl
-          ?
-          `
-          <img
-            src="${item.imageUrl}"
-            style="
-              height:220px;
-              object-fit:cover;
-              object-position:
-              ${item.imageFocusX || 50}%
-              ${item.imageFocusY || 50}%;
-            ">
-          `
-          :
-          `
-          <img
-            src="assets/images/default-package.jpg"
-            class="card-img-top"
-            alt="Package"
-            style="
-              height:220px;
-              object-fit:cover;
-            ">
-          `
-        }
+          ${
+            item.imageUrl
+            ?
+            `
+            <img
+              src="${item.imageUrl}"
+              class="card-img-top"
+              alt="${packageName}"
+              style="
+                height:220px;
+                object-fit:cover;
+                object-position:
+                ${item.imageFocusX || 50}%
+                ${item.imageFocusY || 50}%;
+              ">
+            `
+            :
+            `
+            <img
+              src="assets/images/default-package.jpg"
+              class="card-img-top"
+              alt="Package"
+              style="
+                height:220px;
+                object-fit:cover;
+              ">
+            `
+          }
 
           <div class="card-body p-4 d-flex flex-column">
 
@@ -177,7 +266,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderSections(items) {
-
     const activeItems = items.filter(
       item => item.active !== false
     );
@@ -211,10 +299,11 @@ document.addEventListener("DOMContentLoaded", () => {
         ? onSale.map(cardMarkup).join("")
         : emptyMarkup("No on sale packages available right now");
     }
+
+    observePackageCards();
   }
 
   function loadRealtimePackages() {
-
     const q = query(
       collection(db, "packages"),
       orderBy("createdAt", "desc")
@@ -222,9 +311,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     onSnapshot(
       q,
-
       snapshot => {
-
         const packages = snapshot.docs.map(docSnap => ({
           id: docSnap.id,
           ...docSnap.data()
@@ -232,9 +319,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         renderSections(packages);
       },
-
       error => {
-
         console.error("Failed to load packages:", error);
 
         if (popularGrid) {
@@ -253,5 +338,4 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   loadRealtimePackages();
-
 });

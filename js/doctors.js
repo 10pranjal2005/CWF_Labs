@@ -1,4 +1,8 @@
-import { db } from "./firebase-config.js";
+
+import { db, analytics } from "./firebase-config.js";
+
+import { logEvent } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-analytics.js";
+
 import {
   collection,
   query,
@@ -11,6 +15,43 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const whatsappNumber = "918961772773";
   const phoneNumber = "+918961772773";
+
+  function trackAnalyticsEvent(eventName, parameters = {}) {
+    try {
+      if (analytics) {
+        logEvent(analytics, eventName, parameters);
+      }
+    } catch (error) {
+      console.warn(`GA4 event "${eventName}" failed:`, error);
+    }
+  }
+
+  // Track doctor consultation contact clicks
+  if (doctorsGrid) {
+    doctorsGrid.addEventListener("click", (event) => {
+      const target = event.target;
+
+      if (!(target instanceof Element)) return;
+
+      const whatsappLink = target.closest('a[href*="wa.me/"]');
+
+      const phoneButton = target.closest(
+        'button[onclick*="tel:"]'
+      );
+
+      if (whatsappLink && doctorsGrid.contains(whatsappLink)) {
+        trackAnalyticsEvent("whatsapp_click", {
+          link_location: "doctor_card"
+        });
+      }
+
+      if (phoneButton && doctorsGrid.contains(phoneButton)) {
+        trackAnalyticsEvent("phone_click", {
+          link_location: "doctor_card"
+        });
+      }
+    });
+  }
 
   function normalize(value = "") {
     return value.toLowerCase().trim();
@@ -51,7 +92,9 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderDoctors(items) {
     if (!doctorsGrid) return;
 
-    const activeDoctors = items.filter((item) => item.active !== false);
+    const activeDoctors = items.filter(
+      (item) => item.active !== false
+    );
 
     if (activeDoctors.length === 0) {
       doctorsGrid.innerHTML = `
@@ -71,8 +114,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     doctorsGrid.innerHTML = activeDoctors
       .map((doctor) => {
-        const speciality = doctor.speciality || doctor.specialization || "Doctor";
-        const appointmentType = doctor.appointmentType || "Free Appointment";
+        const speciality =
+          doctor.speciality || doctor.specialization || "Doctor";
+
+        const appointmentType =
+          doctor.appointmentType || "Free Appointment";
 
         return `
           <div class="col-12 col-md-6 col-xl-4">
@@ -81,36 +127,40 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div class="d-flex align-items-center gap-3 mb-3">
                   <div class="team-avatar">
 
-${
-doctor.doctorImage
-?
-`
-<img
-  src="${doctor.doctorImage}"
-  style="
-    object-position:
-    ${doctor.imageFocusX || 50}%
-    ${doctor.imageFocusY || 50}%;
-  ">
-`
-:
-`
-<div class="team-avatar-fallback">
-  ${
-    (doctor.doctorName || "Doctor")
-.split(" ")
-.map(word => word[0])
-.join("")
-.substring(0,2)
-.toUpperCase()
-  }
-</div>
-`
-}
+                    ${
+                      doctor.doctorImage
+                      ?
+                      `
+                      <img
+                        src="${doctor.doctorImage}"
+                        alt="${doctor.doctorName || "Doctor"}"
+                        style="
+                          object-position:
+                          ${doctor.imageFocusX || 50}%
+                          ${doctor.imageFocusY || 50}%;
+                        ">
+                      `
+                      :
+                      `
+                      <div class="team-avatar-fallback">
+                        ${
+                          (doctor.doctorName || "Doctor")
+                            .split(" ")
+                            .map(word => word[0])
+                            .join("")
+                            .substring(0, 2)
+                            .toUpperCase()
+                        }
+                      </div>
+                      `
+                    }
 
-</div>
+                  </div>
+
                   <div>
-                    <h4 class="fw-bold mb-1">${doctor.doctorName || "Untitled Doctor"}</h4>
+                    <h4 class="fw-bold mb-1">
+                      ${doctor.doctorName || "Untitled Doctor"}
+                    </h4>
                     <p class="text-muted mb-0">${speciality}</p>
                   </div>
                 </div>
@@ -152,7 +202,10 @@ doctor.doctorImage
   }
 
   function loadRealtimeDoctors() {
-    const q = query(collection(db, "doctors"), orderBy("createdAt", "desc"));
+    const q = query(
+      collection(db, "doctors"),
+      orderBy("createdAt", "desc")
+    );
 
     onSnapshot(
       q,
