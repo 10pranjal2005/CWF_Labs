@@ -406,18 +406,15 @@ document.getElementById("homepageWhyChooseGrid");
   function renderNews(items) {
     if (!newsGrid) return;
 
-    const activeItems = items.filter((item) => item.active !== false);
+    const activeItems = items
+      .filter((item) => item.active !== false)
+      .sort(
+        (a, b) =>
+          Number(a.displayOrder || 999) -
+          Number(b.displayOrder || 999)
+      );
 
-    const categories = ["Disability", "Gender", "Education", "Healthcare"];
-    const selectedItems = categories.map((category) => {
-      const matches = activeItems
-        .filter((item) => normalize(item.category) === normalize(category))
-        .sort((a, b) => Number(a.displayOrder || 999) - Number(b.displayOrder || 999));
-
-      return matches[0] || null;
-    });
-
-    newsGrid.innerHTML = selectedItems
+    newsGrid.innerHTML = activeItems
       .filter(Boolean)
       .map((item) => `
         <div class="news-slide">
