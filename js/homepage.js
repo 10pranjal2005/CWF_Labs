@@ -132,9 +132,9 @@ const DEFAULT_NEWS = [
 const DEFAULT_CONTACT = {
   cardTitle: "Contact Us",
   cardDescription: "Reach us for customer support, consultation requests, lab location details, and sample collection information.",
-  address: "Address goes here",
-  phone: "Phone number goes here",
-  email: "Email address goes here",
+  address: "Beside LIC office, Udayan Pally, Bolpur, West Bengal 731204",
+  phone: "74494 47770",
+  email: "ruralhealthcare@cwflabs.com",
   active: true
 };
 
