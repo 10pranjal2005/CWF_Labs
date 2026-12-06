@@ -189,6 +189,144 @@
     </div>
   </section>
 
+
+<!-- REGISTER YOUR QUERY MODAL -->
+
+  <div
+    class="modal fade"
+    id="customerQueryModal"
+    tabindex="-1"
+    aria-labelledby="customerQueryModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+      <div class="modal-content border-0 shadow">
+
+        <div class="modal-header">
+
+          <div>
+            <h5
+              class="modal-title fw-bold"
+              id="customerQueryModalLabel">
+
+              Register Your Query
+
+            </h5>
+
+            <p class="text-muted small mb-0">
+              Fill in your details and tell us how we can help.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close">
+          </button>
+
+        </div>
+
+        <div class="modal-body p-4">
+
+          <form id="customerQueryForm">
+
+            <div class="mb-3">
+
+              <label
+                for="queryCustomerName"
+                class="form-label fw-semibold">
+
+                Full Name
+
+              </label>
+
+              <input
+                type="text"
+                class="form-control"
+                id="queryCustomerName"
+                placeholder="Enter your full name"
+                minlength="2"
+                maxlength="100"
+                autocomplete="name"
+                required>
+
+            </div>
+
+            <div class="mb-3">
+
+              <label
+                for="queryCustomerPhone"
+                class="form-label fw-semibold">
+
+                Phone Number
+
+              </label>
+
+              <input
+                type="tel"
+                class="form-control"
+                id="queryCustomerPhone"
+                placeholder="Enter your phone number"
+                maxlength="20"
+                autocomplete="tel"
+                required>
+
+            </div>
+
+            <div class="mb-3">
+
+              <label
+                for="queryCustomerMessage"
+                class="form-label fw-semibold">
+
+                Your Query
+
+              </label>
+
+              <textarea
+                class="form-control"
+                id="queryCustomerMessage"
+                rows="4"
+                minlength="5"
+                maxlength="2000"
+                placeholder="Describe your query..."
+                required></textarea>
+
+            </div>
+
+            <div
+              id="queryFormMessage"
+              class="d-none"
+              role="alert">
+            </div>
+
+            <div class="d-grid mt-4">
+
+              <button
+                type="submit"
+                class="btn btn-primary"
+                id="submitCustomerQuery">
+
+                <i class="bi bi-send me-2"></i>
+                Submit Query
+
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
   <!-- QUICK CONTACT STRIP -->
   <section class="py-5 bg-light">
     <div class="container">
@@ -375,6 +513,7 @@
 
   <!-- Live Firestore renderer -->
   <script type="module" src="js/contact.js"></script>
+  <script type="module" src="js/contact-query.js"></script>
 
 </body>
 </html>
