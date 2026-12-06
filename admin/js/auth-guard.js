@@ -1,3 +1,4 @@
+
 import { auth, db } from "../../js/firebase-config.js";
 
 import {
@@ -12,58 +13,42 @@ import {
   getDocs
 } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 
-onAuthStateChanged(auth, async (user) => {
-
+onAuthStateChanged(auth, async user => {
   if (!user) {
-
-    window.location.replace(
-      "/admin/login.html"
-    );
-
+    window.location.replace("/admin/login.html");
     return;
-
   }
 
   try {
-
     const adminQuery = query(
       collection(db, "admins"),
       where("email", "==", user.email)
     );
 
-    const snapshot =
-      await getDocs(adminQuery);
+    const snapshot = await getDocs(adminQuery);
 
-    if (snapshot.empty) {
+    let approved = false;
 
+    snapshot.forEach(adminDoc => {
+      const data = adminDoc.data();
+
+      if (data.approved === true) {
+        approved = true;
+      }
+    });
+
+    if (!approved) {
       await signOut(auth);
-
-      window.location.replace(
-        "/admin/login.html"
-      );
-
+      window.location.replace("/admin/login.html");
       return;
-
     }
 
-    document.body.style.display =
-      "block";
+    document.body.style.display = "block";
 
-  }
-
-  catch (error) {
-
-    console.error(
-      "Admin verification failed:",
-      error
-    );
+  } catch (error) {
+    console.error("Admin verification failed:", error);
 
     await signOut(auth);
-
-    window.location.replace(
-      "/admin/login.html"
-    );
-
+    window.location.replace("/admin/login.html");
   }
-
 });

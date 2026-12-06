@@ -1,3 +1,4 @@
+
 {
   "hosting": {
     "public": ".",
@@ -16,7 +17,10 @@
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "CWF_Labs.rar",
+      "firebase_config.txt",
+      "js/manage-feedback.js"
     ]
   }
 }

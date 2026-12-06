@@ -1,144 +1,155 @@
+
 import { db } from "./firebase-config.js";
 
 import {
   collection,
-  addDoc,
+  doc,
+  writeBatch,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 
-const form =
-  document.getElementById("feedbackForm");
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("feedbackForm");
+  const message = document.getElementById("feedbackMessage");
+  const stars = document.querySelectorAll("#ratingStars i");
 
-const message =
-  document.getElementById("feedbackMessage");
+  if (!form || !message) return;
 
-const stars =
-  document.querySelectorAll(
-    "#ratingStars i"
-  );
+  let rating = 0;
+  let isSubmitting = false;
 
-let rating = 0;
+  function showMessage(type, text) {
+    message.replaceChildren();
 
-stars.forEach((star) => {
+    const alert = document.createElement("div");
+    alert.className = `alert alert-${type}`;
+    alert.setAttribute("role", "alert");
+    alert.textContent = text;
 
-  star.addEventListener(
-    "click",
-    () => {
+    message.appendChild(alert);
+  }
 
-      rating =
-        Number(
-          star.dataset.value
-        );
+  function updateStars() {
+    stars.forEach(star => {
+      const value = Number(star.dataset.value);
+      star.classList.toggle("active", value <= rating);
+    });
+  }
 
-      stars.forEach((s) => {
+  stars.forEach(star => {
+    star.setAttribute("role", "button");
+    star.setAttribute("tabindex", "0");
+    star.setAttribute("aria-label", `${star.dataset.value} star rating`);
 
-        if (
-          Number(s.dataset.value)
-          <= rating
-        ) {
+    const selectRating = () => {
+      rating = Number(star.dataset.value);
+      updateStars();
+    };
 
-          s.classList.add(
-            "active"
-          );
+    star.addEventListener("click", selectRating);
 
-        } else {
+    star.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        selectRating();
+      }
+    });
+  });
 
-          s.classList.remove(
-            "active"
-          );
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
 
-        }
+    if (isSubmitting) return;
 
-      });
+    const customerName =
+      document.getElementById("customerName").value.trim();
 
-    }
-  );
+    const phone =
+      document.getElementById("phone").value.trim();
 
-});
+    const serviceType =
+      document.getElementById("serviceType").value.trim();
 
-form.addEventListener(
-  "submit",
-  async (e) => {
+    const feedbackText =
+      document.getElementById("feedbackText").value.trim();
 
-    e.preventDefault();
-
-    if (rating === 0) {
-
-      message.innerHTML =
-        `
-        <div class="alert alert-warning">
-          Please select a rating.
-        </div>
-      `;
-
+    if (!customerName || !phone || !serviceType || !feedbackText) {
+      showMessage("warning", "Please complete all the required fields.");
       return;
-
     }
+
+    if (rating < 1 || rating > 5) {
+      showMessage("warning", "Please select a rating.");
+      return;
+    }
+
+    const phoneDigits = phone.replace(/\D/g, "");
+
+    if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+      showMessage("warning", "Please enter a valid phone number.");
+      return;
+    }
+
+    const submitButton = form.querySelector('button[type="submit"]');
+    const originalButtonText = submitButton
+      ? submitButton.textContent
+      : "";
 
     try {
+      isSubmitting = true;
 
-      await addDoc(
-        collection(
-          db,
-          "feedbacks"
-        ),
-        {
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+      }
 
-          customerName:
-            document.getElementById(
-              "customerName"
-            ).value.trim(),
+      // Generate one document ID so both records stay linked.
+      const feedbackRef = doc(collection(db, "feedbacks"));
+      const privateRef = doc(db, "feedback_private", feedbackRef.id);
 
-          phone:
-            document.getElementById(
-              "phone"
-            ).value.trim(),
+      const batch = writeBatch(db);
 
-          serviceType:
-            document.getElementById(
-              "serviceType"
-            ).value,
+      // Public testimonial data: no phone number is stored here.
+      batch.set(feedbackRef, {
+        customerName,
+        serviceType,
+        feedbackText,
+        rating,
+        status: "pending",
+        active: false,
+        createdAt: serverTimestamp()
+      });
 
-          feedbackText:
-            document.getElementById(
-              "feedbackText"
-            ).value.trim(),
+      // Private contact information: admin access only.
+      batch.set(privateRef, {
+        phone,
+        createdAt: serverTimestamp()
+      });
 
-          rating,
-
-          createdAt:
-            serverTimestamp()
-
-        }
-      );
+      await batch.commit();
 
       form.reset();
-
       rating = 0;
+      updateStars();
 
-      stars.forEach((s) =>
-        s.classList.remove("active")
+      showMessage(
+        "success",
+        "Thank you for your feedback! Your submission has been received and will be reviewed by our team before appearing on the website."
       );
-
-      message.innerHTML =
-        `
-        <div class="alert alert-success">
-          Thank you for your feedback.
-        </div>
-      `;
-
     } catch (error) {
+      console.error("Feedback submission failed:", error);
 
-      console.error(error);
+      showMessage(
+        "danger",
+        "We could not submit your feedback right now. Please try again."
+      );
+    } finally {
+      isSubmitting = false;
 
-      message.innerHTML =
-        `
-        <div class="alert alert-danger">
-          Failed to submit feedback.
-        </div>
-      `;
-
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText || "Submit Feedback";
+      }
     }
-
-  }
-);
+  });
+});

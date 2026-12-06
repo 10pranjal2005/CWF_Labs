@@ -3,6 +3,7 @@ import { db } from "./firebase-config.js";
 import {
   collection,
   query,
+  where,
   orderBy,
   limit,
   onSnapshot
@@ -211,6 +212,8 @@ function loadFeedbacks() {
 
   const feedbackQuery = query(
     collection(db, "feedbacks"),
+    where("status", "==", "approved"),
+    where("active", "==", true),
     orderBy("createdAt", "desc"),
     limit(20)
   );
