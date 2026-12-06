@@ -1764,3 +1764,55 @@ iframe.skiptranslate{
     font-size: 15px;
   }
 }
+
+/* =====================================
+   FIXED HEIGHT NEWS CARDS WITH INTERNAL SCROLL
+===================================== */
+
+.news-grid .news-slide {
+  height: 320px;
+  flex: 0 0 calc(33.333% - 14px);
+  min-width: 0;
+}
+
+.news-grid .news-card {
+  height: 320px;
+  min-height: 320px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.news-grid .news-card .card-body {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: #d63384 #f1f1f1;
+}
+
+/* Chrome, Edge and Safari scrollbar */
+.news-grid .news-card .card-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.news-grid .news-card .card-body::-webkit-scrollbar-thumb {
+  background: #d63384;
+  border-radius: 10px;
+}
+
+.news-grid .news-card .card-body::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+@media (max-width: 991px) {
+  .news-grid .news-slide {
+    flex-basis: calc(50% - 10px);
+  }
+}
+
+@media (max-width: 576px) {
+  .news-grid .news-slide {
+    flex-basis: 85%;
+  }
+}
