@@ -394,7 +394,7 @@ document.getElementById("homepageWhyChooseGrid");
         .filter((item) => normalize(item.category) === normalize(category))
         .sort((a, b) => Number(a.displayOrder || 999) - Number(b.displayOrder || 999));
 
-      return matches[0] || DEFAULT_NEWS.find((item) => normalize(item.category) === normalize(category));
+      return matches[0] || null;
     });
 
     newsGrid.innerHTML = selectedItems

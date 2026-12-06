@@ -632,7 +632,7 @@ function renderAds(items){
   }
 
   function renderNewsCards(items) {
-    const list = items.length ? items : DEFAULT_NEWS;
+    const list = items;
 
     newsGrid.innerHTML = list
       .sort((a, b) => Number(a.displayOrder || 999) - Number(b.displayOrder || 999))
@@ -942,13 +942,6 @@ if (whyChooseSnapshot.empty) {
     await Promise.all(
       DEFAULT_LINKS.filter((item) => !linkIds.has(item.id))
         .map((item) => setDoc(doc(db, "homepage_links", item.id), item))
-    );
-
-    const newsSnapshot = await getDocs(collection(db, "news"));
-    const newsIds = new Set(newsSnapshot.docs.map((d) => d.id));
-    await Promise.all(
-      DEFAULT_NEWS.filter((item) => !newsIds.has(item.id))
-        .map((item) => setDoc(doc(db, "news", item.id), item))
     );
 
     const adsSnapshot =
